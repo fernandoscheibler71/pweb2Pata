@@ -58,6 +58,18 @@ h1, h2, h3, p, span, label, button, a { overflow-wrap: anywhere; }
   .app-sidebar nav button .ml-auto { display: none; }
 }
 
+/* Proteção para telas antigas: nunca comprimir grades de desktop no celular. */
+@media (max-width: 639px) {
+  .app-shell main { width: 100%; min-width: 0; }
+  .app-shell main .grid[class~="grid-cols-2"],
+  .app-shell main .grid[class~="grid-cols-3"],
+  .app-shell main .grid[class~="grid-cols-4"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app-shell main [class~="col-span-2"] { grid-column: auto !important; }
+  .app-shell main > div > div { padding-left: 1rem; padding-right: 1rem; }
+}
+
 @media (min-width: 1536px) { .app-shell main > * > div { max-width: 88rem; } }
 
 /* Garantia para qualquer tela: no celular, grades de desktop viram uma coluna. */

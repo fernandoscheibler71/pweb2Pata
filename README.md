@@ -2,6 +2,10 @@
 
 Esta versão não utiliza Supabase. O React chama uma API Express e somente a API acessa o MySQL por meio do Prisma. Autenticação usa JWT e imagens são guardadas localmente em `uploads/` (em produção, substitua por armazenamento persistente).
 
+## Mapa e locais próximos
+
+A aba **Mapa** solicita a localização do navegador e exibe resultados no raio máximo de 100 km. Endereços de ONGs são convertidos automaticamente em coordenadas na primeira consulta e ficam salvos no banco. Petshops, veterinárias e abrigos vêm do OpenStreetMap, então o servidor precisa de acesso à internet para atualizar esses resultados.
+
 ## Configuração
 
 1. Crie um banco MySQL: `CREATE DATABASE pata_amiga;`.
